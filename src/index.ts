@@ -16,7 +16,7 @@ const app = new App({
         .then((response) => response.json())
         .then((data) => {
             for(const key of Object.keys(data)){
-                message += `• ${data[key].name}: ${data[key].message}\n`
+                message += `• ${data[key].name}: ${data[key].score}\n`
             }
             say(message)
         })

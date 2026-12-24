@@ -1,6 +1,12 @@
 import { App } from "@slack/bolt";
 import { config } from "dotenv";
 
+const GREET_SEND_STRINGS = [
+    "Hello",
+    "Welcome",
+    "Hey"
+]
+
 config()
 
 const app = new App({
@@ -22,6 +28,13 @@ const app = new App({
             }
             say(message)
         })
+    })
+
+    app.event("member_joined_channel", async ({event, say}) => {
+        if (event.channel === process.env.CHANNEL_ID){
+            const index: number = Math.floor(Math.random() * GREET_SEND_STRINGS.length);
+            await say(`${GREET_SEND_STRINGS[index]} <@${event.user}> 👋`)
+        }
     })
 
     await app.start(process.env.PORT || 3000);

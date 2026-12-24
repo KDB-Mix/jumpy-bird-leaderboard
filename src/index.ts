@@ -11,7 +11,7 @@ const app = new App({
 (async() => {
     app.command("/jumpy-bird-scores", async ({command, ack, say}) => {
         await ack();
-        let message = `Leaderboard:\n`
+        let message = `Scores:\n`
         fetch('https://jumpy-bird-e5683-default-rtdb.firebaseio.com/scores.json')
         .then((response) => response.json())
         .then((data) => {
